@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Choose your table — Trattoria Lunetta</title>
+<meta name="description" content="Twenty tables, every one of them named. Pick the table you want at Trattoria Lunetta, Via della Lunetta 7, Rome.">
+<meta name="theme-color" content="#F3E7D0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F3E7D0'/%3E%3Cpath d='M5 27V17a11 11 0 0 1 22 0v10' fill='none' stroke='%236E2A24' stroke-width='2.6'/%3E%3Cpath d='M16 27V8M16 10 7 17.5M16 10l9 7.5' fill='none' stroke='%23C98A2E' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Karla:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+
+<a class="visually-hidden" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="/">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M4 28V17a12 12 0 0 1 24 0v11" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M16 28V7M16 9.5 6 17.5M16 9.5l10 8" fill="none" stroke="#C98A2E" stroke-width="1.5"/>
+      </svg>
+      <span>
+        <span class="brand__name">Trattoria Lunetta</span>
+        <span class="brand__est">Roma · MCMLXXIV</span>
+      </span>
+    </a>
+    <button class="nav__toggle" type="button" aria-controls="nav-links" aria-expanded="false">Menu</button>
+    <nav class="nav__links" id="nav-links" aria-label="Main">
+      <a class="nav__link" href="/">Home</a>
+      <a class="nav__link" href="menu.html">The menu</a>
+      <a class="nav__link" href="reserve.html" aria-current="page">The room</a>
+      <a class="btn btn--solid btn--sm nav__cta" href="reserve.html">Book a table</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="band" style="padding-bottom:clamp(30px,4vw,48px)">
+    <div class="wrap">
+      <div class="eyebrow-row"><p class="label label--ox">Book a table</p></div>
+      <h1 style="font-size:clamp(38px,6.2vw,72px);max-width:13ch">Choose where you sit.</h1>
+      <p class="lede" style="margin-top:20px">This is the whole trattoria — one room, twenty tables, exactly as they are laid out tonight. Pick the day, the time and how many of you there are, and the room will show you what is actually free.</p>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap res">
+
+      <div>
+        <!-- 01 -->
+        <div class="step">
+          <div class="step__head"><span class="step__no">1</span><span class="step__title">The day</span></div>
+          <div class="chips" id="dates"></div>
+        </div>
+
+        <!-- 02 -->
+        <div class="step">
+          <div class="step__head"><span class="step__no">2</span><span class="step__title">How many of you</span></div>
+          <div class="chips" id="party">
+            <button type="button" class="chip" data-party="1" aria-pressed="false">1</button>
+            <button type="button" class="chip" data-party="2" aria-pressed="true">2</button>
+            <button type="button" class="chip" data-party="3" aria-pressed="false">3</button>
+            <button type="button" class="chip" data-party="4" aria-pressed="false">4</button>
+            <button type="button" class="chip" data-party="5" aria-pressed="false">5</button>
+            <button type="button" class="chip" data-party="6" aria-pressed="false">6</button>
+            <button type="button" class="chip" data-party="7" aria-pressed="false">7 or more</button>
+          </div>
+          <p class="label" id="party-note" style="margin-top:10px;color:var(--oxblood)"></p>
+        </div>
+
+        <!-- 03 -->
+        <div class="step" id="time-step">
+          <div class="step__head"><span class="step__no">3</span><span class="step__title">The time</span></div>
+          <div id="times"></div>
+        </div>
+
+        <!-- 04 -->
+        <div class="step" style="margin-bottom:0">
+          <div class="step__head"><span class="step__no">4</span><span class="step__title">The table</span></div>
+
+          <div class="plan-shell">
+            <div class="plan-scroll">
+              <svg class="plan" id="plan" viewBox="0 0 960 620" role="group" aria-label="Floor plan of the trattoria. Twenty tables you can choose from.">
+                <defs>
+                  <pattern id="floorTile" width="26" height="26" patternUnits="userSpaceOnUse">
+                    <rect width="26" height="26" fill="#FBF4E6"/>
+                    <circle cx="13" cy="13" r="1.5" fill="#6E2A24" opacity=".11"/>
+                  </pattern>
+                </defs>
+
+                <!-- the floor -->
+                <rect x="30" y="40" width="900" height="550" fill="url(#floorTile)"/>
+
+                <!-- the street -->
+                <text x="345" y="24" text-anchor="middle" font-family="'Courier Prime',monospace"
+                      font-size="12" letter-spacing="3.4" fill="#2A211C" opacity=".45">VIA DELLA LUNETTA</text>
+
+                <!-- walls -->
+                <g stroke="#6E2A24" stroke-width="4" fill="none" stroke-linecap="square">
+                  <path d="M30 40V590M30 590H930M930 590V40M620 40H730M850 40H930M30 40H70"/>
+                </g>
+
+                <!-- the window onto the street -->
+                <path d="M70 40H620" stroke="#C98A2E" stroke-width="9" fill="none"/>
+                <path d="M70 47H620" stroke="#C98A2E" stroke-width="2" fill="none" opacity=".5"/>
+
+                <!-- the door, and the lunetta above it -->
+                <path d="M730 40v120a120 120 0 0 0 120-120" fill="none" stroke="#6E2A24"
+                      stroke-width="1.6" stroke-dasharray="5 5" opacity=".55"/>
+                <path d="M730 40v120" stroke="#6E2A24" stroke-width="4" fill="none"/>
+                <g fill="none" stroke="#C98A2E" stroke-width="2.4">
+                  <path d="M764 38a26 26 0 0 1 52 0"/>
+                  <path d="M790 38V12M790 16l-18 16M790 16l18 16"/>
+                </g>
+                <text x="790" y="86" text-anchor="middle" font-family="'Courier Prime',monospace"
+                      font-size="11" letter-spacing="2.6" fill="#2A211C" opacity=".45">INGRESSO</text>
+
+                <!-- the bar -->
+                <rect x="70" y="516" width="300" height="44" rx="4" fill="#EADCC0" stroke="#6E2A24" stroke-width="2.4"/>
+                <text x="220" y="543" text-anchor="middle" font-family="'Courier Prime',monospace"
+                      font-size="12" letter-spacing="3" fill="#6E2A24" opacity=".75">IL BANCO</text>
+
+                <!-- the kitchen -->
+                <rect x="640" y="516" width="290" height="44" rx="4" fill="#EADCC0" stroke="#6E2A24" stroke-width="2.4"/>
+                <text x="785" y="543" text-anchor="middle" font-family="'Courier Prime',monospace"
+                      font-size="12" letter-spacing="3" fill="#6E2A24" opacity=".75">LA CUCINA</text>
+
+                <!-- twenty tables, laid by script -->
+                <g id="plan-tables"></g>
+              </svg>
+            </div>
+
+            <div class="plan-key">
+              <span><i class="key-dot" aria-hidden="true"></i> Free</span>
+              <span><i class="key-dot key-dot--sel" aria-hidden="true"></i> Yours</span>
+              <span><i class="key-dot key-dot--out" aria-hidden="true"></i> Taken, or too small</span>
+            </div>
+          </div>
+
+          <p class="label" style="margin-top:14px">Scroll the room sideways on a small screen · the number on each table is its number in the book</p>
+        </div>
+      </div>
+
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="band band--deep">
+    <div class="wrap wrap--narrow" style="text-align:center">
+      <p class="serif-note" style="max-width:34ch;margin-inline:auto">We keep Tavolo 14 back every service for whoever walks in without thinking about it first.</p>
+      <p class="lede" style="margin:18px auto 0">If the table you want is gone, telephone anyway — people cancel, and we would rather you sat where you wanted to.</p>
+      <div class="hero__actions" style="margin-top:26px;justify-content:center">
+        <a class="btn" href="tel:+390655221974">+39 06 5522 1974</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="checker" aria-hidden="true"></div>
+  <div class="wrap foot__in">
+    <div class="foot__grid">
+      <div>
+        <svg class="foot__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 28V17a12 12 0 0 1 24 0v11" fill="none" stroke="#F3E7D0" stroke-width="2.4"/>
+          <path d="M16 28V7M16 9.5 6 17.5M16 9.5l10 8" fill="none" stroke="#C98A2E" stroke-width="1.5"/>
+        </svg>
+        <h3>Trattoria Lunetta</h3>
+        <p style="max-width:34ch">One room, twenty tables, and a menu that has changed four times since 1974.</p>
+      </div>
+      <div>
+        <p class="label">The trattoria</p>
+        <ul>
+          <li><a href="menu.html">The menu</a></li>
+          <li><a href="reserve.html">Book a table</a></li>
+          <li><a href="tel:+390655221974">+39 06 5522 1974</a></li>
+          <li><a href="mailto:tavolo@trattorialunetta.it">tavolo@trattorialunetta.it</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">Via della Lunetta 7</p>
+        <ul>
+          <li>00186 Roma, Italia</li>
+          <li>Tue – Sat &nbsp;12:00 – 15:00</li>
+          <li>Tue – Sat &nbsp;19:00 – 23:00</li>
+          <li>Sun &nbsp;12:00 – 16:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__base">
+      <p>© <span data-year>2026</span> Trattoria Lunetta · Via della Lunetta 7, Roma</p>
+      <p>Coperto €2.50 · We keep one table back for walk-ins</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/reserve.js" defer></script>
+</body>
+</html>
